@@ -18,9 +18,7 @@ jobs:
     timeout-minutes: 60
     name: Check formatting and Clippy lints
     if: github.repository_owner == 'zed-industries'
-    runs-on:
-      - self-hosted
-      - test
+    runs-on: macos-latest
     steps:
       - name: Checkout repo
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
@@ -38,9 +36,7 @@ jobs:
     timeout-minutes: 60
     name: Run tests
     if: github.repository_owner == 'zed-industries'
-    runs-on:
-      - self-hosted
-      - test
+    runs-on: macos-latest
     needs: style
     steps:
       - name: Checkout repo
@@ -55,9 +51,7 @@ jobs:
     timeout-minutes: 60
     name: Create a macOS bundle
     if: github.repository_owner == 'zed-industries'
-    runs-on:
-      - self-hosted
-      - bundle
+    runs-on: macos-latest
     needs: tests
     env:
       MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
